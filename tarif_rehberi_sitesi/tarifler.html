@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>Tarif Rehberi</title> <!--sitemin adı-->
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+    <header class="header"> 
+        <a href="index.html" class="logo"> <!--tıklanabilir oldu logo a etiketiyle yapınca-->
+            <img src="img/cooking.png">
+        </a>
+        <nav class="navbar">
+            <a href="index.html">Anasayfa</a>
+            <a href="tarifler.html" class="active">Tarifler</a>
+            <a href="tarif_oner.html">Tarif Öner</a>
+            <a href="favoriler.html">Favoriler</a>
+            <a href="hakkimizda.html">Hakkımızda</a>
+            <a href="iletisim.html">İletişim</a>
+            <a href="resim-galeri.html">Galeri</a>
+            <a href="giris.html" id="girisLink">Giriş Yap/Kaydol</a>
+        </nav>
+
+        <div class="butonlar">
+            
+        </div>
+    </header>
+
+<!--Arama kutusu ve beslenme çeşitleri başlangıç-->
+<div class="filtre-merkezi"> <!--Bu en dıştaki kutu,içindeki arama kutusunu ve beslenme seçiciyi bir arada tutar.-->
+    <div class="arama-kutusu-kapsayici">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="arama-kutusu" placeholder="Malzeme veya tarif ara..." onkeyup="akilliFiltrele()"> <!--onkeyup arama kutusuna her bir harf girildiğinde otomatik olarak filtreleme fonksiyonunun çalışmasını sağlar-->
+    </div>
+    
+    <div class="secici-kapsayici">
+        <select id="beslenme-secici" onchange="akilliFiltrele()"> <!--select seçenekleri bir liste şeklinde sunar onchange ise bir beslenme türü seçlidiğnde tekrar filtreleme fonksiyonuna çalışma emri verir-->
+            <option value="hepsi">Tüm Beslenme Türleri</option> <!--optionla yazılanların her biri birer seçenek-->
+            <option value="vegan">Vegan</option>
+            <option value="vejetaryen">Vejetaryen</option>
+            <option value="glutensiz">Glutensiz</option>
+        </select>
+    </div>
+</div>
+<!--Arama kutusu ve beslenme çeşitleri bitiş-->
+
+
+
+
+<!--tariflerin kategorileri başlangıç-->
+<div class="kategori-container">
+<div class="kategori-kutu">
+    <img src="img/Epische Cremige Pilz-Tagliatelle mit Saftigem Gegrilltem Hähnchen.jfif">
+    <h3>Ana Yemekler</h3>
+    <p>Lezzetli ve Pratik Tarifler</p>
+    <div class="toggle-icon" onclick="toggleAlt('anaYemekAlt')">&#9654;</div>
+    <div class="alt-kategori" id="anaYemekAlt">
+        <button class="kategori-butonu" data-alt-kategori="Et Yemekleri">Et Yemekleri</button>
+        <button class="kategori-butonu" data-alt-kategori="Tavuk Yemekleri">Tavuk Yemekleri</button>
+        <button class="kategori-butonu" data-alt-kategori="Balık Yemekleri">Balık Yemekleri</button>
+        <button class="kategori-butonu" data-alt-kategori="Sebze Yemekleri">Sebze Yemekleri</button>
+        <button class="kategori-butonu" data-alt-kategori="Makarna">Makarna</button>
+<!--Hangi kategoriyi temsil ettiğini söyleyen etiket: data-alt-kategori
+JavaScript'in tüm butonları kolayca seçebilmesi için sınıf: class="kategori-butonu"-->
+    </div>
+</div>
+
+<div class="kategori-kutu">
+    <img src="img/indir (31).jfif">
+    <h3>Tatlılar</h3>
+    <p>Şeker tadında tarifler</p>
+    <div class="toggle-icon" onclick="toggleAlt('tatliAlt')">&#9654;</div>
+    <div class="alt-kategori" id="tatliAlt">
+        <button class="kategori-butonu" data-alt-kategori="Kekler">Kekler</button>
+        <button class="kategori-butonu" data-alt-kategori="Kurabiyeler">Kurabiyeler</button>
+        <button class="kategori-butonu" data-alt-kategori="Sütlü Tatlılar">Sütlü Tatlılar</button>
+        <button class="kategori-butonu" data-alt-kategori="Şerbetli Tatlılar">Şerbetli Tatlılar</button>
+    </div>
+</div>
+
+<div class="kategori-kutu">
+    <img src="img/Warm Pumpkin and Rocket Salad with Feta and Pomegranate.jfif">
+    <h3>Atıştırmalıklar</h3>
+    <p>Hızlı ve Kolay Atıştırmalıklar</p>
+    <div class="toggle-icon" onclick="toggleAlt('atistirmalikAlt')">&#9654;</div>
+    <div class="alt-kategori" id="atistirmalikAlt">
+        <button class="kategori-butonu" data-alt-kategori="Salatalar">Salatalar</button>
+        <button class="kategori-butonu" data-alt-kategori="Sandviçler">Sandviçler</button>
+        <button class="kategori-butonu" data-alt-kategori="Hamur İşleri">Hamur İşleri</button>
+    </div>
+</div>
+
+<div class="kategori-kutu">
+    <img src="img/Comidas - Samira Rodrigues Fotografia.jfif">
+    <h3>Çorbalar</h3>
+    <p>Sıcak ve Doyurucu Tarifler</p>
+    <div class="toggle-icon" onclick="toggleAlt('corbaAlt')">&#9654;</div>
+    <div class="alt-kategori" id="corbaAlt">
+        <button class="kategori-butonu" data-alt-kategori="Sebze Çorbaları">Sebze Çorbaları</button>
+        <button class="kategori-butonu" data-alt-kategori="Et Çorbaları">Et Çorbaları</button>
+        <button class="kategori-butonu" data-alt-kategori="Kremalı Çorbalar">Kremalı Çorbalar</button>
+    </div>
+</div>
+
+<div class="kategori-kutu">
+    <img src="img/Sağlık Yaşam İçin Poşe Yumurtalı Avokadolu Tost.jfif">
+    <h3>Kahvaltılıklar</h3>
+    <p>Güne güzel başlayan tarifler</p>
+    <div class="toggle-icon" onclick="toggleAlt('kahvaltiAlt')">&#9654;</div>
+    <div class="alt-kategori" id="kahvaltiAlt">
+        <button class="kategori-butonu" data-alt-kategori="Omletler & Menemen">Omletler & Menemen</button>
+        <button class="kategori-butonu" data-alt-kategori="Pancake & Krep">Pancake & Krep</button>
+        <button class="kategori-butonu" data-alt-kategori="Reçel & Soslar">Reçel & Soslar</button>
+        <button class="kategori-butonu" data-alt-kategori="Tost & Gözleme">Tost & Gözleme</button>
+    </div>
+  </div>
+</div>
+<!--tariflerin kategorileri bitiş -->
+
+
+
+<!--TARİFLER İÇİN DİNAMİK BİR LİSTE OLUŞTURUYORUM-->
+
+<section class="tarif-listesi-sınıfı" id="tarif-listesi-id">
+    <h2 class="tairf-başlık-sınıf" id="tarif-başlık-id" style="display: none;"></h2>
+    <!--display none başta görünmez demek kullanıcı hangi alt kategoriyi seçerse
+     o kategorinin başlığı gözükecek sayfada js bu ksımı dolduracak yani şu an boş
+     bir alan açtık-->
+     
+     <div class="tarif-kutu-container-sınıf" id="tarif-kutu-container-id">
+        <!--yine burası boş kategoriye göre tarifler buraya dolacak-->
+     </div>
+</section>
+
+<footer class="footer">
+    <p>&copy; 2025 Tarif Rehberi. Tüm hakları saklıdır.</p> <!--&copy=© (telif hakkı işareti)-->
+</footer>
+
+<script src="data.js"></script>
+<script src="favoriler.js"></script>
+ <script src="script.js"></script> <!-- JS dosyasını bağladık -->
+</body>
+</html>

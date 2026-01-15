@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarif Öner | Tarif Rehberi</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="header"> 
+    <a href="index.html" class="logo">
+        <img src="img/cooking.png" alt="Logo">
+    </a>
+
+    <nav class="navbar">
+        <a href="index.html">Anasayfa</a>
+        <a href="tarifler.html">Tarifler</a>
+        <a href="tarif-oner.html" class="active">Tarif Öner</a>
+        <a href="favoriler.html">Favoriler</a>
+        <a href="hakkimizda.html">Hakkımızda</a>
+        <a href="iletisim.html">İletişim</a>
+        <a href="resim-galeri.html">Galeri</a>
+        <a href="giris.html" id="girisLink">Giriş Yap/Kaydol</a>
+    </nav>
+
+    <div class="butonlar">
+       
+</header>
+
+
+<div class="tarif-oner-container">
+
+    <h2 style="text-align:center">Tarif Öner</h2>
+
+    <form id="tarifFormu" class="form aktif">
+
+        <input type="text" id="isim" placeholder="Adınız" required>
+
+        <input type="email" id="mail" placeholder="E-posta" required>
+
+        <!-- ANA KATEGORİ -->
+        <select id="anaKategori" required>
+            <option value="">Ana Kategori Seç</option>
+            <option value="ana">Ana Yemekler</option>
+            <option value="tatli">Tatlılar</option>
+            <option value="atistirmalik">Atıştırmalıklar</option>
+            <option value="corba">Çorbalar</option>
+            <option value="kahvaltilik">Kahvaltılıklar</option>
+        </select>
+
+        <!-- ALT KATEGORİ (js ile doldurulacak) -->
+        <select id="altKategori" required>
+            <option value="">Önce ana kategori seçin</option>
+        </select>
+
+        <input type="text" id="sure" placeholder="Hazırlama Süresi (dk)" required>
+
+        <!-- ZORLUK -->
+        <select id="zorluk" required>
+            <option value="">Zorluk Seçin</option>
+            <option value="kolay">Kolay</option>
+            <option value="orta">Orta</option>
+            <option value="zor">Zor</option>
+        </select>
+
+        <input type="text" id="tarifAdi" placeholder="Tarif Adı" required>
+
+        <textarea id="malzemeler" placeholder="Malzemeler" rows="4" required></textarea>
+
+        <textarea id="yapilis" placeholder="Yapılış Adımları" rows="5" required></textarea>
+
+        <button type="submit">Tarifi Gönder</button>
+    </form>
+
+</div>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const anaKategori = document.getElementById("anaKategori");
+    const altKategori = document.getElementById("altKategori");
+
+    // Alt kategori listeleri
+    const kategoriler = {
+        ana: [
+            "Et Yemekleri",
+            "Tavuk Yemekleri",
+            "Balık Yemekleri",
+            "Sebze Yemekleri",
+            "Makarna"
+        ],
+        tatli: [
+            "Kekler",
+            "Kurabiyeler",
+            "Sütlü Tatlılar",
+            "Şerbetli Tatlılar"
+        ],
+        atistirmalik: [
+            "Salatalar",
+            "Sandviçler",
+            "Hamur İşleri"
+        ],
+        corba: [
+            "Sebze Çorbaları",
+            "Et Çorbaları",
+            "Kremalı Çorbalar"
+        ],
+        kahvaltilik: [
+            "Omlet & Menemen",
+            "Pancake & Krep",
+            "Reçel & Sos",
+            "Tost & Gözleme"
+        ]
+    };
+
+    // Ana kategori değişince alt kategori doldur
+    anaKategori.addEventListener("change", function() { //Kullanıcı ana kategori listesinden bir şey seçtiği anda içindeki kodları çalıştırması için
+
+        altKategori.innerHTML = '<option value="">Alt Kategori Seç</option>';
+
+        const secilen = kategoriler[this.value]; //kullanıcının seçtiği kategorinin içindeki listeye ulaşılır
+
+        if(secilen){ //forEach ile seçtiğimiz kategorinin içindeki her bir eleman için ayrı bir seçenek oluşturuyoruz
+            secilen.forEach(k => { //seçilen=seçtiğimiz liste
+                const opt = document.createElement("option");
+                opt.value = k; //Form gönderildiğinde arka planda bilgisayara gidecek olan değer
+                opt.textContent = k; //Kullanıcının listede göreceği isim (Örn:Et Yemekleri)
+                altKategori.appendChild(opt); //seçilen alt kategoriyi listenin en sonuna ekliyo 
+            });
+        }
+    });
+
+    // Form gönderme
+    document.getElementById("tarifFormu").addEventListener("submit", function(e) {
+
+        e.preventDefault(); //sayfanın yenilenmesini engeller
+
+        alert("Teşekkürler! Tarif öneriniz başarıyla gönderildi.");
+
+        this.reset(); //sayfa temizlenir 
+        altKategori.innerHTML = '<option value="">Önce ana kategori seçin</option>';
+    });
+
+});
+</script>
+<script src="script.js"></script>
+</body>
+<footer class="footer">
+    <p>&copy; 2025 Tarif Rehberi. Tüm hakları saklıdır.</p>
+</footer>
+</html>

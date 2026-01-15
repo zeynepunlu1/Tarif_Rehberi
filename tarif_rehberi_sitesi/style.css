@@ -1,0 +1,1150 @@
+ @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+ /* poppins yazı fontunu ekledik */
+ .poppins-thin {
+  font-family: "Poppins", sans-serif;
+  font-weight: 100;
+  font-style: normal;
+}
+
+.poppins-extralight {
+  font-family: "Poppins", sans-serif;
+  font-weight: 200;
+  font-style: normal;
+}
+
+.poppins-light {
+  font-family: "Poppins", sans-serif;
+  font-weight: 300;
+  font-style: normal;
+}
+
+.poppins-regular {
+  font-family: "Poppins", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.poppins-medium {
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  font-style: normal;
+}
+
+.poppins-semibold {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-style: normal;
+}
+
+.poppins-bold {
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.poppins-extrabold {
+  font-family: "Poppins", sans-serif;
+  font-weight: 800;
+  font-style: normal;
+}
+
+.poppins-black {
+  font-family: "Poppins", sans-serif;
+  font-weight: 900;
+  font-style: normal;
+}
+
+.poppins-thin-italic {
+  font-family: "Poppins", sans-serif;
+  font-weight: 100;
+  font-style: italic;
+}
+
+.poppins-extralight-italic {
+  font-family: "Poppins", sans-serif;
+  font-weight: 200;
+  font-style: italic;
+}
+
+.poppins-light-italic {
+  font-family: "Poppins", sans-serif;
+  font-weight: 300;
+  font-style: italic;
+}
+
+.poppins-regular-italic {
+  font-family: "Poppins", sans-serif;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.poppins-medium-italic {
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  font-style: italic;
+}
+
+.poppins-semibold-italic {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-style: italic;
+}
+
+.poppins-bold-italic {
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-style: italic;
+}
+
+.poppins-extrabold-italic {
+  font-family: "Poppins", sans-serif;
+  font-weight: 800;
+  font-style: italic;
+}
+
+.poppins-black-italic {
+  font-family: "Poppins", sans-serif;
+  font-weight: 900;
+  font-style: italic;
+}
+
+:root{ /*css değişkenlerimi tutacak*/
+   --main-color:#FFC6B3; 
+   --black-color:hsl(0, 4%, 5%);
+   --border:0.1rem solid rgba(255,255,255,0.4);
+}
+
+/* base html codes 1rem=10px oldu bunun sayesinde 1rem=16px normalde */
+html {
+   font-size: 62.5%;
+   overflow-x: hidden; /* alttaki kaydırma şeyi saklanmış oldu. */
+   scroll-padding-top: 9rem;
+   scroll-behavior: smooth;
+}
+
+html::-webkit-scrollbar {  /*yandan kaydırmak için açtık*/
+  width: 0.8rem;
+  background-color: #fff;
+}
+
+html::-webkit-scrollbar-thumb {   /*bu da üzerindeki*/
+  border-radius: 3rem;
+  background-color: #333;
+}
+
+body {
+   background-color: var(--main-color);
+   /*height: 200vh; scroll açmak için*/
+}
+
+section{
+   padding: 3.5rem 7%;
+}
+
+.btn{
+   margin-top: 1rem;
+   display: inline-block;
+   padding: 2rem 3.75rem;
+   border-radius: 30rem;
+   font-size: 1.7rem;
+   color: #fff;
+   background-color: #37a3a3;
+}
+
+ *{ /* * tüm etiketlere erişmemi sağlıyo */
+    margin: 0; /* köşelerdeki boşlukları 0ladık. */
+    padding: 0;
+    box-sizing: border-box;
+    outline: none;
+    border: none; /* köşeleri yok ettik */
+    text-decoration: none;
+    /*text-transform: capitalize;*/ /*her kelime büyük harfle */
+    transition: 0.2s ease; /* arama butonu açılırkenki geçişin süresini belirledik */
+    font-family: "Poppins", sans-serif;
+ }
+ 
+ 
+
+
+/*header etiketimin başlangıcı*/
+ .header .logo img {
+        height: 10rem;
+    }
+
+.header {
+   background-color: #fff;
+   display: flex;  /*logoyla menüleri aynı satıra taşıdık*/
+   align-items: center; /*dikeyde hizalama */
+   justify-content: space-between; /*ortaya hizalamış olduk menüleri*/
+   padding: 0 7%; /*0'la üstten araya açmadım 7ile soldan sağdan biraz açmış oldum ortaya geldiler*/
+   margin: 2rem 7%; /* 2rem üstten bırakılan boşluk %lik kısım header boyutum*/
+   border-radius: 30rem; /*header köşelerini ovalleştirmek için*/
+   box-shadow: 0px 0px 17px -2px rgba(200,0,0,0.75);
+   position: sticky; /*aşağıya kaydırdığımda vs header menüm de gelicek*/
+   top:0;
+   z-index: 1000; /*headerin önüne bir şey gelmesin*/
+}
+
+.header .navbar a{
+   margin: 0 1rem; /* sağdakiler soldakilerden ayrıldı*/
+   font-size: 1.6rem;
+   color: var(--black-color); /*menü alt çizgiler*/
+   border-bottom: 0.4rem solid transparent;
+}
+
+.header .navbar .active, /*hangi menüdeysem onun alt çizgisi aktif kalacak bunun için html koduna aktif classını eklemeliyiz*/
+.header .navbar a:hover {
+   border-color: #FF6B6B;
+   padding-bottom: 0.5rem; /*Alt çizgi ile yazı arasındaki mesafe*/
+}
+
+.header .butonlar button {
+   cursor: pointer;
+   font-size: 2.5rem;
+   margin-left: 2rem;
+   background-color: transparent;
+}
+/*header etiketimin bitişi*/
+
+
+
+
+/*anasayfa başlangıç*/
+.btn-icon {
+    height: 4rem;         /* İkon yüksekliği 2rem yani 20px */
+    width: auto;          /* Genişlik orantılı */
+    margin-left: 0.0025rem;  /*yazıyla arasındaki boşluk*/
+    vertical-align: middle; /* İkon ile yazıyı aynı hizaya getirdik */
+}
+
+
+.Anasayfa {
+   min-height: 100vh; /*sayfada gözüken kısım kadar var ol demek*/
+   background: url('img/photo-1490818387583-1baba5e638af.jfif');
+   background-repeat: no-repeat; /* tekrar etmesin */
+   background-size: cover;
+   background-position: center;
+   margin-top: -14.5rem;
+   display: flex; /*slogan vs ortalandı*/
+   align-items: center;
+}
+
+.Anasayfa .content {
+   max-width: 60rem;
+   margin-top: 13rem;       /*alta kaydırmak için*/
+   align-items: center;     /* h3 ve p aynı hizada dikey olarak */
+   margin-left: 600px;      /*başlıkları sağa kaydırmak için*/
+
+}
+
+.Anasayfa .content h3{
+   font-size: 6rem;
+   color: #FF6B6B;
+   margin-bottom: 1rem; /* altına biraz boşluk */
+}
+
+.Anasayfa .content p{
+   font-size: 2rem;
+   font-weight: 400; /*incelik*/
+   line-height: 1.8; /*satır arası boşluk*/ 
+   margin: 0; /* üstten boşluk zaten h3’ten geliyor */
+   color: #FF6B6B;
+}
+
+/*anasayfa bitiş*/
+
+
+
+/*Tariflerin kategorileri başlangıç*/
+
+.kategori-container {
+  display: flex;        /*Kutuları yan yana dizmek için*/
+  flex-wrap: wrap;      /*Ekran daralırsa alt satıra geçsin*/
+  gap: 20px;            /*Kutular arasında boşluk */
+  justify-content: center; /*Ortalanmış görünüm */
+  padding: 20px;        /*Sayfa kenar boşluğu */
+  margin-top: 50px;     /*üstten boşluk*/
+}
+
+.kategori-kutu {
+  position: relative; /*Kutu içinde konumlanması için*/
+  width: 230px; /*Kutuların genişliği*/
+  border: 1px solid #ddd;
+  border-radius: 12px;  /*Köşeleri ovalleştirdik*/
+  overflow: hidden; /*Taşan içerikleri gizle*/
+  text-align: center; /*Başlık ve slogan ortalanması*/
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1); /* Gölge efekti */
+  transition: transform 0.3s, box-shadow 0.3s; /* Hover animasyonu */
+  padding-bottom: 40px; /*kutunun içine içeriği ile arasında 40px olacak şekilde yer açtık alttan*/
+  background-color: #fff;
+}
+
+
+.kategori-kutu:hover {
+  transform: translateY(-5px);               /*Yukarı kalkma*/
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);  /*Gölge artışı*/
+}
+
+
+.kategori-kutu img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;   /* Görsel kutuya uyumlansın diye*/
+}
+
+.kategori-kutu h3 {
+  margin: 10px 0 5px 0;  /*üst sağ alt sol örnek:üstünde 10px boşluk bırak*/
+  font-size: 2rem;
+}
+
+.kategori-kutu p {
+  font-size: 1.5rem;
+  color: #666;
+}
+
+.toggle-icon {
+  position: absolute;  /* Kutuyu referans alarak konumlanacak */
+  bottom: 10px;  /*İkonu kapsayıcısının alt kenarından 10 px yukarıda konumlandırır.*/
+  right: 10px;   /*İkonu, kapsayıcısının sağ kenarından 10 px solda konumlandırır.*/
+  font-size: 20px;
+  cursor: pointer;
+  color: #00bcd4;
+  transition: transform 0.3s;
+}
+
+.alt-kategori {
+  display: none;         /* Başlangıçta gizli*/
+  flex-direction: column; /* Dikey sıralansın*/
+  gap: 8px;              /* Butonlar arası boşluk*/
+  margin-bottom: 10px;
+  padding: 0 10px 10px 10px;
+}
+
+.alt-kategori button {
+  background-color: #eee;
+  color: #333;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.alt-kategori button:hover {
+  background-color: #ccc;
+}
+
+
+
+
+/*Tariflerin kategorileri bitiş*/
+
+
+/*Tariflerin içeriği başlangıç*/
+
+.tarif-kutu-container-sınıf {
+  display: flex; /*BURAYA BSAAAAKKKKKKA*/
+  flex-wrap: wrap; /*yeterli yer kalmazsa alt satıra geçicek*/
+  gap: 30px; /*kartlar arasına 30px boşluk bıraktık*/
+  justify-content: center; /*kartların ortalanması için*/
+  padding: 30px 5%; /*üst ve alttan 30px boşluk sağ ve soldan ise oluşturduğumuz containerin %5'i kadar boşluk bırakıcak.*/
+}
+
+.tarif-kutu-sınıf {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* 0ın anlamı:Yatay Uzaklık (Offset X): Gölgenin elemanın sağından ne kadar uzağa kayacağını belirler.
+  Pozitif değerler sağa, negatif değerler sola kaydırır. 0 olması, yatayda kayma olmadığı anlamına gelir, yani gölge tam ortadadır. */
+  /* 4px anlamı:Dikey Uzaklık (Offset Y): Gölgenin elemanın altından ne kadar uzağa kayacağını belirler. 
+  Pozitif değerler aşağıya, negatif değerler yukarıya kaydırır. 
+  4px olması, gölgenin 4 piksel aşağıya düştüğü anlamına gelir. */
+  /*12px'in anlamı:Bulanıklık Yarıçapı (Blur Radius): Gölgenin ne kadar yaygın (yumuşak) görüneceğini belirler. 
+  Değer ne kadar büyük olursa, gölge o kadar yayılır ve bulanıklaşır. */
+  /*rgba(0, 0, 0, 0.1)'ın anlamı:R: Kırmızı (0)	
+                                 G: Yeşil (0)	
+                                 B: Mavi (0)	
+                                 A: Şeffaflık (Opacity) (0.1)*/
+  overflow: hidden; /*resmin kenarları taşmasın diye*/
+  width: 300px; /*genişliği*/
+  transition:transform 0.3s ease; /*fare üzerine gelinceki hareket için*/
+}
+
+.tarif-kutu-sınıf:hover {
+  transform: translateY(-5px); /*kart 5px kadar yukarı kayacak*/
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15); /*burdaki gölge kart hareketliyken geçerli duruyorken yukardaki geçerli*/
+}
+
+.tarif-gorseli-sınıf {
+  width: 100%; /*kartın tamamını kaplayacak*/
+  height: 350px; /*yükseklik*/
+  object-fit: cover; /* Görseli bozmadan kutuya sığdırsın */
+  border-bottom: 1px solid #eee; /*border olması sadece alta uygulanacak demek 
+  solid kesintisiz düz çizgi 1px borderin kalınlığı*/
+}
+
+.tarif-bilgi-sınıfı {
+    padding: 10px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+} /*paddingle tarifin içeriği süresi vs kısımlar için oluşturduğumuz containerin 
+alt-üst-sağ-sol tarafından 15pxlik boşluk bırakması sağlandı.*/
+
+.tarif-bilgi-sınıfı h3 { 
+    font-size: 2.2rem; 
+    font-weight: 600; 
+    margin-bottom: 5px;
+}
+
+.tarif-bilgi-sınıfı p { 
+    font-size: 1.3rem; 
+}
+
+.detay-goster-butonu { /*tarifi gör butonu*/
+    background-color: #FF6B6B;
+    color: white;
+    border: none;
+    font-size: 1.3rem;
+    padding: 10px 20px;
+    margin-top: 10px;
+    border-radius: 5px;
+    cursor: pointer; /*bu kullanıcının fare imlecini değiştirmek için kullanılır.*/
+    /*kullanıcı farenin imlecini o öğenin üzerine getirdiğinde imleç tıklanabilir bir el simgesine dönüşür.*/
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.detay-goster-butonu:hover { /*hover bir kullanıcının fare imlecini belirli bir HTML elemanının üzerine getirdiği anı temsil eden bir durumdur.*/
+    background-color: #444;
+}
+
+
+#tarif-başlık-id {
+  text-align:left;
+  color:#866667;
+  margin-top: 40px;
+  font-size: 2.5em;  /*1em=16px*/
+  border-bottom: 3px outset #fc9191;
+  padding-bottom: 10px;
+  display: none;
+  transform: skewX(-5deg); /* Başlığı sola doğru 5 derece eğ */
+}
+/*Tariflerin içeriği bitiş*/
+
+/*detay.html başlangıç*/
+.detay-container {
+  max-width: 900px;
+  margin: 40px auto;
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.detay-baslik {
+  font-size: 4rem;
+  color: black;
+  text-align: center;
+  margin-bottom: 20px;
+  border-bottom: 2px solid var(--main-color);
+  padding-bottom: 10px;
+}
+
+.detay-gorsel { 
+  width: 100%;
+  max-height: 400px;
+  object-fit: contain;
+  border-radius: 10px;
+  margin: 20px 0;
+}
+/*detay.html bitiş*/
+
+/*tarifin içeriği başlangıç*/
+
+.tarif-meta {
+    display: flex; /* yan yana diz */
+    justify-content: center; 
+    gap: 30px; 
+    margin: 25px 0; 
+    padding: 15px;
+    background-color: #f9f9f9; 
+    border-radius: 8px;
+    font-size: 1.8rem;
+    color: #666; 
+}
+
+.tarif-meta .deger-vurgu { 
+    color: var(--black-color); 
+    font-weight: 700; 
+    margin-left: 5px; 
+}
+
+.tarif-bolum {
+    margin-top: 35px;
+    padding-top: 15px;
+    border-top: 1px dashed #ddd; 
+}
+
+.tarif-bolum h2 {
+    font-size: 2.5rem;
+    color: #FF6B6B; 
+    margin-bottom: 15px;
+}
+
+
+.malzeme-listesi, .adim-listesi {
+    list-style-position: outside; 
+    padding-left: 20px; 
+}
+
+.malzeme-listesi li, .adim-listesi li {
+    font-size: 1.7rem;
+    line-height: 1.8;
+    margin-bottom: 8px;
+}
+
+.geri-don-butonu {
+    display: block; /* Tam genişlikte yer kaplasın */
+    width: 250px;
+    text-align: center;
+    margin: 40px auto 10px auto; /* Ortalamak için */
+    padding: 12px 20px;
+    background-color: #37a3a3;
+    color: #fff;
+    border-radius: 8px;
+    font-size: 1.6rem;
+    transition: background-color 0.3s;
+}
+
+.geri-don-butonu:hover {
+    background-color: #2b7d7d;
+}
+
+.hata-mesaji-basligi {
+    text-align: center;
+    color: #cc0000; 
+    margin-top: 50px;
+    font-size: 3rem;
+}
+/*tarifin içeriği bitiş*/
+
+
+/*hakkımızda başlangıç*/
+.hakkimizda-container {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    padding: 60px 7%;
+    background-color: #fff;
+    border-radius: 0px;
+    margin-top: 40px;
+}
+
+.hakkimizda-img img {
+    width: 100%;
+    width: 450px;
+    height: 450px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+.hakkimizda-yazi {
+    flex: 1;
+}
+
+.hakkimizda-yazi h1 {
+    font-size: 4rem;
+    color: #FF6B6B;
+    margin-bottom: 20px;
+}
+
+.hakkimizda-yazi p {
+    font-size: 1.6rem;
+    color: #333;
+    margin-bottom: 18px;
+    line-height: 1.8;
+}
+
+.hakkimizda-yazi a {
+    color: #37a3a3;
+    font-weight: 600;
+}
+
+.misyon-vizyon {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 60px 0;
+}
+
+.misyon-vizyon .card {
+    background: #fff;
+    padding: 25px;
+    width: 300px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.misyon-vizyon .card:hover {
+    transform: translateY(-5px) scale(1.03); /* Kartın üzerine gelindiğinde %3 oranında hafifçe büyütür */
+    background-color: #f7e6e6;
+}
+.misyon-vizyon .card h2 {
+    font-size: 2.4rem;
+    color: #FF6B6B;
+    margin-bottom: 10px;
+}
+
+.misyon-vizyon .card p {
+    font-size: 1.4rem;
+    color: #444;
+}
+/*hakkımızda bitiş*/
+
+
+
+/*iletişim başlangıç*/
+
+
+.iletisim-giris {
+    padding: 30px 0;
+    text-align: center;
+    color: black;
+}
+
+.iletisim-giris .ana-baslik {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.iletisim-giris .iletisim-aciklama {
+ font-size: 18px;
+}
+/* Ana kapsayıcı */
+.ana-kapsayici {
+    display: flex;
+    gap: 40px;
+    padding: 40px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* Form kutusu */
+.iletisim-form-kutu {
+    flex: 1;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 0 8px rgba(0,0,0,0.1);
+}
+
+.form-baslik {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.form-row {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+}
+
+.form-row label {
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.form-row input,
+.form-row textarea {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.gonder-btn {
+    width: 100%;
+    padding: 12px 0;
+    background: #FF6B6B;
+    color: white;
+    font-size: 17px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.gonder-btn:hover {
+    background: #fc5b5b;
+}
+
+.iletisim-bilgi {
+  font-size: 15px;
+}
+/* İletişim Bilgi Kutusu */
+.iletisim-bilgi-kutu {
+    width: 320px;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    height: fit-content;
+}
+
+.info-card h3 {
+    font-size: 18px;
+    margin-top: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.social-icons a {
+    font-size: 25px;
+    margin-right: 15px;
+    color: #333;
+}
+
+.social-icons a:hover {
+    color: #FF6B6B;
+}
+/*iletişim bitiş*/
+
+
+/*giriş sayfası başlangıç*/
+.giris-kaydol-container {
+    width: 360px;
+    margin: 150px auto;
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+.tablar {
+    display: flex;
+    justify-content: space-around; /*giriş yap ve kaydol butonlarının arasına eşit boşluklar koyması için*/ 
+    margin-bottom: 20px;
+}
+
+.tablar .tab {
+    flex: 1;
+    padding: 10px 0;
+    cursor: pointer;
+    background: #eee;
+    border: none;
+    font-weight: bold;
+    border-radius: 6px 6px 0 0;
+    transition: background 0.3s;
+}
+
+.tablar .tab.active {
+    background: #FF6B6B;
+    color: #fff;
+}
+
+.form {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form.aktif {
+    display: flex;
+}
+
+.form input {
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+.form button {
+    padding: 10px;
+    border-radius: 6px;
+    border: none;
+    background: #FF6B6B;
+    color: #fff;
+    cursor: pointer;
+}
+
+.form button:hover {
+    background: #fb5555;
+}
+
+.form a { /* şifremi unuttum yazısı*/
+    font-size: 14px;
+    margin-top: 5px;
+    color: #555;
+}
+
+/*giriş sayfası bitiş*/
+
+/*footer başlangıç*/
+.footer {
+    background-color: #333; 
+    color: #fff;            
+    text-align: center;      
+    padding: 15px 0;   /*üst alt boşluk*/
+    font-size: 1.4rem;
+}
+/*footer bitiş*/
+
+
+/*ressim-galeri-başlangıç*/
+body {
+    font-family: Arial, sans-serif;
+}
+.galeri {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.galeri img {
+    width: 150px;
+    cursor: pointer;
+    border: 2px solid #ccc;
+    border-radius: 5px;
+    transition: transform 0.2s;
+}
+.galeri img:hover {
+    transform: scale(1.05);
+}
+
+/* Modal stil */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.8);
+    justify-content: center;
+    align-items: center;
+}
+.modal img {
+    max-width: 80%;
+    max-height: 80%;
+    border-radius: 5px;
+}
+.kapat {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    font-size: 40px;
+    color: #fff;
+    cursor: pointer;
+}
+/*resim-galeri-bitiş*/
+
+
+
+/*tarif-öner başlangıç*/
+.tarif-oner-container{
+    max-width: 550px;
+    margin: 120px auto 60px; /*üstten 120px boşluk auto ile de sağ soldan kendini ortalasın*/
+    background: #fff;
+    padding: 25px 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+/* Başlık */
+.tarif-oner-container h2{
+    margin-bottom: 15px;
+    font-size: 26px;
+    color: #333;
+}
+
+
+.form{
+    display: flex;
+    flex-direction: column;
+    gap: 14px; /*Kutuların arasına 14 piksellik eşit boşluklar koyar*/
+}
+
+
+.form input,
+.form select,
+.form textarea{
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    font-size: 15px;
+    outline: none; /*Kutulara tıklandığında tarayıcının kendi çizdiği mavi çizgiyi kaldırır*/
+    transition: .2s;
+    background: #fafafa;
+}
+
+
+.form input:focus, /*kutulara tıklandığında*/
+.form select:focus,
+.form textarea:focus{
+    border-color: #FF6B6B;
+    box-shadow: 0 0 0 2px rgba(206, 6, 96, 0.15);
+    background: #fff;
+}
+
+/* Buton */
+.form button{
+    margin-top: 10px;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    color: white;
+    background: #FF6B6B;
+    transition: .2s;
+}
+
+.form button:hover{
+    background: #ff5050;
+}
+
+
+textarea{ /*Kullanıcı tarif adımlarını yazarken kutuyu sadece aşağı doğru büyütebilir. Sağa doğru büyümesini engelleriz ki sayfanın şekli bozulmasın.*/
+    resize: vertical; 
+}
+/*tarif-öner bitiş*/
+
+
+/*fav ekleme başlangıç*/
+
+.favoriler-bolumu h2{
+    font-size: 23px;
+    color: #ef7575;
+    text-align: center;
+}
+.favori-btn{
+    background-color: #ffca28;
+    color: #333;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.favori-btn:hover{
+    background-color: #ffb300;
+    transform: scale(1.03); /*"Kendi boyutunun 1.03 katına çık*/
+}
+
+.favori-btn:active{
+    transform: scale(0.98);
+}
+
+.favori-btn.aktif {
+    background-color: #e74c3c; 
+    color: white;
+}
+
+#favoriler-container-id {
+    display: flex;        /* Elemanları yan yana dizer */
+    flex-wrap: wrap;      /* Sığmadığında bir alt satıra geçer */
+    gap: 20px;            /* Kartlar arasındaki boşluk */
+    justify-content: center; /* Kartları sayfada ortalar */
+    padding: 20px;
+}
+
+
+.tarif-kutu-sınıf {
+    flex: 0 1 300px;    
+    min-width: 250px;     /* Çok küçülmelerini engeller */
+}
+/*İlk Rakam(0)-flex-grow(Büyüme):"Eğer satırda boş yer kalırsa bu kart büyüyüp o boşluğu kaplasın mı?" demektir.0 olduğu için boş yer kalsa bile kart 300px'den daha fazla büyümemiş oluyo.
+
+İkinci Rakam(1)-flex-shrink(Küçülme):"Eğer ekran daralırsa ve yer kalmazsa bu kart küçülsün mü?" demektir.1 olduğu için "Evet, gerekirse küçülebilir" demiş oluyoruz.
+
+Üçüncü Kısım(300px)-flex-basis(Başlangıç Boyutu): Kartın ideal, olmasını istediğim ilk genişlik*/
+
+.bos-liste-mesaji {
+    text-align: center;      /* Yazıyı ortalar */
+    width: 100%;             /* Tüm satırı kaplar */
+    padding: 50px 0;         /* Üstten ve alttan boşluk bırakır */
+    font-size: 1.2rem;       
+    color: #777;            
+    font-weight: 500;        /* Yazıyı biraz kalınlaştırır */
+}
+
+/*fav ekleme bitiş*/
+
+
+/*profil sayfası başlangıç*/
+.profil-main {
+    min-height: 80vh; /*Sayfanın yüksekliği en az ekranın %80'i kadar olsun(profil sayfasında çok yazı olmadığından tarayıcı sayfayı çok kısa keser ve footer yukarı çıkar,bu komut sayesinde footer aşağı itilmiş olur)*/
+    display: flex;
+    justify-content: center; /*Profil kartını yatayda ortalama.*/
+    align-items: center; /*Profil kartını dikeyde ortalama.*/
+    padding: 60px 20px; /*iç boşluk(60yukarıdan ve aşağıdan 20sağ ve soldan)*/
+}
+
+.profil-container {
+    background: #ffffff;
+    width: 100%;
+    max-width: 650px; 
+    padding: 50px;
+    border-radius: 40px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+    text-align: center;
+}
+
+
+.avatar-ikon {
+    font-size: 70px;
+    color: #FF6B6B;
+    margin-bottom: 15px;
+}
+
+.profil-ust-kisim h1 {
+    font-size: 2.8rem;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+/* Link Kartları (Büyük Butonlar) */
+.profil-link-grubu {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 40px;
+}
+
+.profil-link-kart {
+    display: flex;
+    justify-content: space-between; /*esnek bir kutu (flexbox) içindeki elemanları birbirinden mümkün olduğunca uzaklaştırıp yanlara yaslayan komut(yazı ve ikonlar)*/
+    align-items: center;
+    background: #fffafa;
+    padding: 22px 30px; 
+    border-radius: 20px;
+    text-decoration: none; /*tarayıcı bir linkin otomatik olarak altına çizgi ekler,onu kaldırmak için*/
+    color: #444;
+    font-size: 1.3rem;
+    font-weight: 600;
+    border: 1px solid #ffe5e0;
+    transition: all 0.3s ease;
+}
+
+.profil-link-kart:hover {
+    background: #FF6B6B;
+    color: white;
+    transform: scale(1.03); /* Üzerine gelince büyüme efekti */
+}
+
+.link-icerigi {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+
+.sayi-balonu {
+    background: #FF6B6B;
+    color: white;
+    min-width: 35px;
+    height: 35px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+.profil-link-kart:hover .sayi-balonu {
+    background: white;
+    color: #FF6B6B;
+}
+
+.profil-cikis-btn {
+    margin-top: 20px;
+    background: #333;
+    color: white;
+    padding: 18px;
+    border: none;
+    border-radius: 20px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.profil-cikis-btn:hover {
+    background: #FF6B6B;
+}
+/*profil sayfası bitiş*/
+
+
+/*beslenme çeşidi başlangıç*/
+.beslenme-etiket {
+    color: #1d8247; /* Yeşil renk vejetaryen/vegan vurgusu için iyidir */
+    font-weight: bold;
+    font-size: 0.9em;
+    margin-top: 5px;
+}
+/*beslenme çeşidi bitiş*/
+
+
+/*filtreleme başlangıç*/
+.filtre-merkezi {
+    display: flex; /*içindeki arama girişi ve beslenme türü seçme kısmının yan yana durmasını sağlar*/
+    justify-content: flex-start; /*içeriği sola yaslar*/
+    align-items: center;/*içindeki elemanları (input ve select) dikey olarak ortalar*/
+    gap: 12px; /*arama kutusu ile beslenme seçicisi arasına 12 pxlik boşluk bırakır*/
+    margin: 45px auto 5px 7.5%;/*üst sağ alt sol boşluklar*/
+    padding: 8px 15px; /*iç boşluk*/
+    width: fit-content;
+    background-color: #f38484;
+    border-radius: 40px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    position: relative;/*kutuyu kendi yerinde sabit tutar ama diğer elemanlara göre konumlanmasına izin verir*/
+    z-index: 100; /*kutunun diğer sayfa elemanlarından her zaman en üstte görünmesini sağlar*/
+}
+
+.arama-kutusu-kapsayici {
+    position:relative; 
+    display:flex;
+    align-items:center;
+    width:220px;
+}
+
+.arama-kutusu-kapsayici input {
+    height:38px;
+    width:100%;
+    padding:0 15px 0 40px; 
+    font-size:14px;
+    border:none;
+    border-radius:20px;
+    outline:none;
+    background-color:white; 
+}
+
+#beslenme-secici {
+    height:38px; /* Input ile aynı yükseklik*/
+    padding:0 10px;
+    font-size:14px;
+    border:none;
+    border-radius:20px;
+    background-color:white;
+    cursor:pointer;
+    min-width:150px;
+}
+
+.arama-kutusu-kapsayici i {
+    position:absolute; /*kapsayıcıya göre serbest bırakır*/
+    left:15px; /*kutunun solundan boşluk*/
+    top:50%; /*üstten %50 aşağı indirir,transform ile birlikte çalışır ve ikonun yeri ayarlanır*/ 
+    transform:translateY(-50%); /*kendi boyunun yarısı kadar yukarı çekerek tam merkezi bulur*/
+    font-size:14px;
+    color:#666; 
+    z-index:5; 
+}

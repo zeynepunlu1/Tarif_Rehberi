@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İletişim | Tarif Rehberi</title> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header"> 
+        <a href="index.html" class="logo">
+            <img src="img/cooking.png" alt="Tarif Rehberi Logo">
+        </a>
+        <nav class="navbar">
+            <a href="index.html">Anasayfa</a>
+            <a href="tarifler.html">Tarifler</a>
+            <a href="tarif_oner.html">Tarif Öner</a>
+            <a href="favoriler.html">Favoriler</a>
+            <a href="hakkimizda.html">Hakkımızda</a>
+            <a href="iletisim.html" class="active">İletişim</a>
+            <a href="resim-galeri.html">Galeri</a>
+            <a href="giris.html" id="girisLink">Giriş Yap/Kaydol</a>
+        </nav>
+
+        <div class="butonlar">
+        </div>
+    </header>
+
+    <main>
+        <section class="iletisim-giris">
+            <div class="iletisim-icerik">
+                <h1 class="ana-baslik">BİZİMLE İLETİŞİME GEÇİN</h1> 
+                <p class="iletisim-aciklama">Aklınızdaki her türlü soru, öneri ve lezzet fikirlerini bizimle paylaşın. Size en kısa sürede geri dönüş yapacağız.</p>
+            </div>
+        </section>
+
+        <section class="ana-kapsayici">
+            
+            <div class="iletisim-form-kutu">
+                <h2 class="form-baslik">Mesajınızı Bırakın</h2>
+                <form id="iletisim-formu">
+                    
+                    <div class="form-row">
+                        <label for="name">Adınız Soyadınız</label>
+                        <!--for="name" labelın id="name" olan input ile bağlantılı olduğunu söyler.-->
+                        <!--label inputun dışında görünen başlık yazısıdır. ad-soyada tıklayınca kutuya tıklamasam da imleç orda yanıp söner-->
+                        <input type="text" id="name" name="name" placeholder="Adınız Soyadınız" required> 
+                        <!--required gerekli demek kullanıcı bu alanlardan birini boş bırakırsa site uyarı verir.-->
+                    </div>
+
+                    <div class="form-row">
+                        <label for="eposta">E-posta Adresiniz</label>
+                        <input type="email" id="eposta" name="eposta" placeholder="ornek@eposta.com" required>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="mesaj">Mesajınız</label>
+                        <textarea id="mesaj" name="mesaj" rows="5" placeholder="Mesajınızı buraya yazın..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn gonder-btn">Gönder</button>
+                    <!--submit bir form gönderme butonudur diğerleri verileri toplayıp gönderme yapmaz requiredı da destekler submit--> 
+                </form>
+            </div>
+
+            <aside class="iletisim-bilgi-kutu">
+                <div class="info-card">
+                    <h3><i class="fa-solid fa-location-dot"></i> Ofis Adresi</h3>
+                    <p class="iletisim-bilgi">Tarif Mah. Rehber Sok. No:08, Ankara</p>
+                    
+                    <h3><i class="fa-solid fa-envelope"></i>E-posta</h3>
+                    <p class="iletisim-bilgi">iletisim@tarifrehberi.com</p>
+                    
+                    <h3><i class="fa-solid fa-phone"></i> Telefon Hattı</h3>
+                    <p class="iletisim-bilgi">+90 212 000 00 00</p>
+                </div>
+
+                <div class="sosyal-kutu">
+                    <h3>Bizi Takip Edin</h3>
+                    <div class="social-icons">
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+            </aside> <!--aside ek bilgi olduğu anlamı taşıyo div gibi aslında-->
+
+        </section>
+    </main>
+<footer class="footer">
+    <p>&copy; 2025 Tarif Rehberi. Tüm hakları saklıdır.</p>
+</footer>
+    <script src="script.js"></script>
+</body>
+</html>

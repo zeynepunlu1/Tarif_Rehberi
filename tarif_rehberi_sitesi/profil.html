@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title>Profilim | Tarif Rehberi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header"> 
+        <a href="index.html" class="logo">
+            <img src="img/cooking.png" alt="Logo">
+        </a>
+        <nav class="navbar">
+            <a href="index.html">Anasayfa</a>
+            <a href="tarifler.html">Tarifler</a>
+            <a href="tarif_oner.html">Tarif Öner</a>
+            <a href="favoriler.html">Favoriler</a>
+            <a href="hakkimizda.html">Hakkımızda</a>
+            <a href="iletisim.html">İletişim</a>
+            <a href="resim-galeri.html">Galeri</a>
+            <a href="profil.html" id="girisLink" class="active">Giriş Yap/Kaydol</a>
+        </nav>
+        <div class="butonlar"></div>
+    </header>
+
+    <main class="profil-main">
+    <section class="profil-container">
+        <div class="profil-ust-kisim">
+            <i class="fa-solid fa-circle-user avatar-ikon"></i>
+            <h1>Hoş Geldin, 
+            <span id="kullaniciSelamlama">x</span>!</h1> <!--span belirli bir metin parçasını diğerlerinden ayırıp ona özel bir işlem yapmak istediğimizde kullanılır.Burda xi kaldırıp js içine kullanıcı adı ne ise onu koyacak-->
+            <p>Mutfakta yeni maceralara atılmaya hazır mısın?</p>
+        </div>
+
+        <div class="profil-link-grubu">
+            <a href="favoriler.html" class="profil-link-kart">
+                <div class="link-icerigi">
+                    <i class="fa-solid fa-heart"></i>
+                    <span>Favori Tariflerim</span>
+                </div>
+                <span id="favSayisi" class="sayi-balonu">0</span> <!--favSayisi profil.jsde bir adres.Sayfa açıldığında js favorilerin sayısını sayıp burdaki geçici 0ın yerine yazacak-->
+            </a> <!--a etiketi içinde olduğundan tıklanabilir hale gelir(tıklandığında favoriler sayfasına yönlendirir)-->
+
+            <a href="tarifler.html" class="profil-link-kart">
+                <div class="link-icerigi">
+                    <i class="fa-solid fa-magnifying-glass"></i> <!--i etiketi iconlar için kullanılır-->
+                    <span>Yeni Tarifler Keşfet</span>
+                </div>
+                <i class="fa-solid fa-chevron-right"></i>
+            </a>
+
+            <a href="tarif_oner.html" class="profil-link-kart">
+                <div class="link-icerigi">
+                    <i class="fa-solid fa-utensils"></i>
+                    <span>Kendi Tarifini Paylaş</span>
+                </div>
+                <i class="fa-solid fa-plus"></i>
+            </a>
+
+            <button id="cikisButonu" class="profil-cikis-btn">
+                <i class="fa-solid fa-right-from-bracket"></i> Güvenli Çıkış Yap
+            </button>
+        </div>
+    </section>
+</main>
+
+    <footer class="footer">
+        <p>&copy; 2025 Tarif Rehberi. Tüm hakları saklıdır.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="profil.js"></script>
+</body>
+</html>

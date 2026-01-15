@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giriş Yap / Kaydol | Tarif Rehberi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="header"> 
+        <a href="index.html" class="logo">
+            <img src="img/cooking.png" alt="Tarif Rehberi Logo">
+        </a>
+
+        <nav class="navbar">
+            <a href="index.html">Anasayfa</a>
+            <a href="tarifler.html">Tarifler</a>
+            <a href="tarif_oner.html">Tarif Öner</a>
+            <a href="favoriler.html">Favoriler</a>
+            <a href="hakkimizda.html">Hakkımızda</a>
+            <a href="iletisim.html">İletişim</a>
+            <a href="resim-galeri.html">Galeri</a>
+            <a href="giris.html" id="girisLink" class="active">Giriş Yap/Kaydol</a>
+        </nav>
+
+        <div class="butonlar">
+        
+        </div>
+    </header>
+
+    <div class="giris-kaydol-container">
+    <div class="tablar">
+        <button class="tab active" data-target="girisFormu">Giriş Yap</button>
+        <button class="tab" data-target="kaydolFormu">Kaydol</button>
+    </div>
+
+    <form id="girisFormu" class="form aktif">
+        <input type="text" id="kullanici" placeholder="Kullanıcı Adı" required>
+        <input type="password" id="sifre" placeholder="Şifre" required>
+        <button type="submit">Giriş Yap</button>
+        <a href="#" id="sifreUnuttum">Şifremi Unuttum</a>
+    </form>
+<!--form kullanmazsam required çalışmaz ayrıca gönderdikten sonra ordaki girdiler de sıfırlanmaz js ile tek tek yapmak gerekirdi-->
+    <form id="kaydolFormu" class="form">
+        <input type="text" id="yeniKullanici" placeholder="Kullanıcı Adı" required>
+        <input type="email" id="email" placeholder="E-posta" required>
+        <input type="password" id="yeniSifre" placeholder="Şifre" required>
+        <button type="submit">Kaydol</button>
+    </form>
+</div>
+<footer class="footer">
+    <p>&copy; 2025 Tarif Rehberi. Tüm hakları saklıdır.</p>
+</footer>
+<script src="giris.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
+
